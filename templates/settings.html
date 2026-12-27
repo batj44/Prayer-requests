@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Тохиргоо{% endblock %}
+{% block main_class %}desk{% endblock %}
 {% block content %}
 <div class="head">
   <h1>Мэдэгдлийн тохиргоо</h1>
@@ -9,7 +10,7 @@
   ('discord', 'Discord', 'Чуулганы Discord сувагт мэдэгдэл илгээнэ. Нууц хүсэлтийн илгээгчийн нэр болон агуулгыг оруулахгүй.', ['PRAYER_DISCORD_WEBHOOK']),
   ('email', 'Имэйл (Gmail)', 'Нууц хүсэлтийг оролцуулан хүсэлт бүрийг Пасторын имэйл хаягт бүрэн эхээр нь илгээнэ.', ['PRAYER_GMAIL_USER', 'PRAYER_GMAIL_APP_PASSWORD', 'PRAYER_PASTOR_EMAILS']),
 ] %}
-<section class="card">
+<section class="part">
   <div class="channel">
     <h2>{{ name }}</h2>
     <span class="tag{{ ' answered' if channels[key] else ' praying' }}">{{ 'Тохируулсан' if channels[key] else 'Тохируулаагүй' }}</span>

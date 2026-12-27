@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Ирсэн хүсэлтүүд{% endblock %}
+{% block main_class %}desk{% endblock %}
 {% block content %}
 {% set statuses = {'new': 'Шинэ', 'praying': 'Залбирч байна', 'answered': 'Хариулагдсан'} %}
 {% set counts = counts|default({}, true) %}
@@ -15,7 +16,7 @@
   {% endfor %}
 </nav>
 {% if requests %}
-<ul class="list">
+<ul class="list ledger">
   {% for req in requests %}
   <li class="item">
     <div class="row">
@@ -37,7 +38,7 @@
 </nav>
 {% endif %}
 {% else %}
-<section class="card empty">
+<section class="empty">
   {% if status %}
   <h2>Энэ төлөвтэй хүсэлт байхгүй байна</h2>
   <p>Бүх хүсэлтийг «Бүгд» хэсгээс харна уу.</p>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Залбирлын хүсэлт{% endblock %} — Амийн Талх</title>
-<link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+<link rel="icon" href="{{ url_for('static', filename='icon.png') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400&amp;family=Montserrat:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Forum&amp;family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
 <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </head>
@@ -16,7 +16,7 @@
 <header class="top{% if not current_user %} bare{% endif %}">
   <div class="in">
     <a class="brand" href="/">
-      <img src="{{ url_for('static', filename='logo.png') }}" alt="" width="54" height="38">
+      <img src="{{ url_for('static', filename='logo-fish.png') }}" alt="" width="50" height="24">
       <span><b>Амийн Талх</b><small>Залбирлын хүсэлт</small></span>
     </a>
     {% if current_user %}
@@ -31,8 +31,8 @@
     </nav>
     {% endif %}
     <button class="icon-btn" id="theme" type="button" aria-label="Дэлгэцийн горим солих">
-      <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
-      <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg>
+      <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
+      <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg>
     </button>
     {% if current_user %}
     <form method="post" action="/logout">
@@ -43,6 +43,8 @@
   </div>
 </header>
 <main id="main"{% if self.main_class() %} class="{% block main_class %}{% endblock %}"{% endif %}>
+{% block window %}{% endblock %}
+<div class="content">
 {% block before %}{% endblock %}
 {% block flashes %}
 {% for category, message in get_flashed_messages(with_categories=True) %}
@@ -50,6 +52,7 @@
 {% endfor %}
 {% endblock %}
 {% block content %}{% endblock %}
+</div>
 </main>
 </body>
 </html>

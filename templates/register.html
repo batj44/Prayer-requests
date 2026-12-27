@@ -1,13 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Бүртгүүлэх{% endblock %}
-{% block main_class %}auth{% endblock %}
+{% block main_class %}room{% endblock %}
+{% block window %}{% include "_window.html" %}{% endblock %}
 {% block content %}
 {% set form = form|default({}, true) %}
 {% set errors = errors|default({}, true) %}
-<form class="card" method="post" action="/register" data-check novalidate>
-  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div class="head">
   <h1>Бүртгүүлэх</h1>
   <p class="lead">Залбирлын хүсэлт илгээхийн тулд дараах мэдээллийг бөглөнө үү.</p>
+</div>
+<form class="sheet" method="post" action="/register" data-check novalidate>
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
   {% for key, message in errors.items() if key not in ['name', 'username', 'contact', 'password', 'password2', 'invite_code'] %}
   <div class="flash err" role="alert">{{ message }}</div>
   {% endfor %}

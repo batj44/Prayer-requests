@@ -1,39 +1,19 @@
 {% extends "base.html" %}
 {% block title %}Хүсэлт илгээх{% endblock %}
-{% block main_class %}compose{% endblock %}
+{% block main_class %}room{% endblock %}
+{% block window %}{% include "_window.html" %}{% endblock %}
 {% block flashes %}{% endblock %}
 {% block content %}
 {% set form = form|default({}, true) %}
 {% set errors = errors|default({}, true) %}
-{% set icons = {
-  'health': 'M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.600 12 20 12 20z',
-  'family': 'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-5h4v5',
-  'work': 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
-  'faith': 'M12 3v18M7 8.500h10',
-  'thanks': 'M12 3l2.600 5.600 6.100.700-4.500 4.200 1.200 6L12 16.500l-5.400 3 1.200-6L3.300 9.300l6.100-.700z',
-  'other': 'M6 12h.010M12 12h.010M18 12h.010'
-} %}
-<aside class="intro">
+<div class="head">
   <h1>Залбирлын хүсэлт илгээх</h1>
   <p class="lead">Формыг бөглөж, залбирлын хүсэлтээ Пасторт илгээнэ үү.</p>
-  <div class="after">
-    <h2>Хүсэлт илгээсний дараа</h2>
-    <ol>
-      <li>Хүсэлт тань Пасторт хүргэгдэнэ.</li>
-      <li>Пастор хүсэлттэй тань танилцаж, таны төлөө залбирна.</li>
-      <li>Та хүсэлтийнхээ төлөвийг «Миний хүсэлтүүд» хэсгээс харна.</li>
-    </ol>
-  </div>
-  <blockquote class="verse">
-    <p>Юунд ч санаа бүү зов. Харин бүх зүйл дээр залбирал ба гуйлтаараа, талархалтайгаар Бурханд хүсэлтээ мэдүүл.</p>
-    <footer>Филиппой 4:6 <span>АБ2019</span></footer>
-  </blockquote>
-</aside>
-<div>
+</div>
 {% for category, message in get_flashed_messages(with_categories=True) %}
 <div class="flash {{ 'err' if category == 'err' else 'ok' }}" role="{{ 'alert' if category == 'err' else 'status' }}">{{ message }}</div>
 {% endfor %}
-<form class="card" method="post" action="/requests" data-check novalidate>
+<form class="sheet" method="post" action="/requests" data-check novalidate>
   <input type="hidden" name="csrf" value="{{ csrf_token() }}">
   {% for key, message in errors.items() if key not in ['category', 'title', 'body', 'confidential', 'want_contact'] %}
   <div class="flash err" role="alert">{{ message }}</div>
@@ -42,7 +22,7 @@
     <legend class="label">Хүсэлтийн ангилал</legend>
     <div class="cats">
       {% for key, name in categories.items() %}
-      <label class="cat"><input type="radio" name="category" value="{{ key }}" required{% if loop.first %} data-required="Хүсэлтийн ангиллыг сонгоно уу."{% endif %}{% if form.get('category') == key %} checked{% endif %}><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ '3' if key == 'other' else '1.7' }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ icons.get(key, icons.other) }}"/></svg>{{ name }}</span></label>
+      <label class="cat"><input type="radio" name="category" value="{{ key }}" required{% if loop.first %} data-required="Хүсэлтийн ангиллыг сонгоно уу."{% endif %}{% if form.get('category') == key %} checked{% endif %}><span>{{ name }}</span></label>
       {% endfor %}
     </div>
     <p class="err-msg" id="category-err"{% if not errors.get('category') %} hidden{% endif %}>{{ errors.get('category', '') }}</p>
@@ -80,5 +60,16 @@
   </fieldset>
   <button class="btn wide" type="submit" data-busy="Илгээж байна…">Хүсэлт илгээх</button>
 </form>
+<div class="after">
+  <h2>Хүсэлт илгээсний дараа</h2>
+  <ol>
+    <li>Хүсэлт тань Пасторт хүргэгдэнэ.</li>
+    <li>Пастор хүсэлттэй тань танилцаж, таны төлөө залбирна.</li>
+    <li>Та хүсэлтийнхээ төлөвийг «Миний хүсэлтүүд» хэсгээс харна.</li>
+  </ol>
 </div>
+<blockquote class="verse">
+  <p>Юунд ч санаа бүү зов. Харин бүх зүйл дээр залбирал ба гуйлтаараа, талархалтайгаар Бурханд хүсэлтээ мэдүүл.</p>
+  <footer>Филиппой 4:6 <span>АБ2019</span></footer>
+</blockquote>
 {% endblock %}

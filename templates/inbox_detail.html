@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% block title %}{{ req.title }}{% endblock %}
+{% block main_class %}desk{% endblock %}
 {% block before %}<a class="back" href="/inbox">← Ирсэн хүсэлтүүд</a>{% endblock %}
 {% block content %}
 {% set statuses = {'new': 'Шинэ', 'praying': 'Залбирч байна', 'answered': 'Хариулагдсан'} %}
 {% set channel_names = {'discord': 'Discord', 'email': 'Имэйл'} %}
 {% set states = {'pending': 'Хүлээгдэж байна', 'sent': 'Илгээгдсэн', 'failed': 'Амжилтгүй', 'skipped': 'Илгээгээгүй'} %}
-<article class="card">
+<div class="split">
+<article>
   {% if req.confidential %}<p class="notice">Нууц хүсэлт. Гишүүний нэр болон хүсэлтийн агуулга Discord сувагт очихгүй.</p>{% endif %}
   <div class="head">
     <h1>{{ req.title }}</h1>
@@ -13,7 +15,8 @@
   </div>
   <p class="prose">{{ req.body }}</p>
 </article>
-<section class="card">
+<div class="side">
+<section class="part">
   <h2>Илгээгчийн мэдээлэл</h2>
   <dl class="facts">
     <div><dt>Нэр</dt><dd>{{ req.user_name }}</dd></div>
@@ -28,7 +31,7 @@
     <div><dt>Пастортой холбогдох хүсэлтэй</dt><dd>{{ 'Тийм' if req.want_contact else 'Үгүй' }}</dd></div>
   </dl>
 </section>
-<section class="card">
+<section class="part">
   <h2>Хүсэлтийн төлөв</h2>
   <form method="post" action="/inbox/{{ req.id }}/status">
     <input type="hidden" name="csrf" value="{{ csrf_token() }}">
@@ -40,7 +43,7 @@
     <p class="help">Хүсэлтийн төлөв илгээсэн гишүүнд харагдана.</p>
   </form>
 </section>
-<section class="card">
+<section class="part">
   <h2>Мэдэгдлийн төлөв</h2>
   {% set ns = namespace(retry=false) %}
   {% for row in outbox %}
@@ -63,4 +66,6 @@
   </form>
   {% endif %}
 </section>
+</div>
+</div>
 {% endblock %}
