@@ -4,12 +4,10 @@
 {% block window %}{% include "_window.html" %}{% endblock %}
 {% block flashes %}{% endblock %}
 {% block content %}
+{% from "_verses.html" import verses %}
 {% set form = form|default({}, true) %}
 {% set errors = errors|default({}, true) %}
-<blockquote class="verse">
-  <p>Зүтгэж туйлдсан, хүнд ачаа үүрсэн бүхий л хүмүүс ээ, Над дээр ир. Би та нарыг амраая.</p>
-  <footer>Матай 11:28 <span>АБ2019</span></footer>
-</blockquote>
+{{ verses('comfort') }}
 <div class="after-verse">
 {% for category, message in get_flashed_messages(with_categories=True) %}
 <div class="flash {{ 'err' if category == 'err' else 'ok' }}" role="{{ 'alert' if category == 'err' else 'status' }}">{{ message }}</div>

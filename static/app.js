@@ -93,5 +93,19 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", function () { initTheme(); initCounter(); initForms(); });
+  /* Ишлэлийг 6 секунд тутам солино. Дээр нь хулгана байх, эсвэл таб нуугдсан үед түр зогсоно. */
+  function initVerses() {
+    document.querySelectorAll("[data-verses]").forEach(function (box) {
+      var items = box.querySelectorAll(".v"), i = 0;
+      if (items.length < 2) return;
+      setInterval(function () {
+        if (document.hidden || box.matches(":hover")) return;
+        items[i].classList.remove("on");
+        i = (i + 1) % items.length;
+        items[i].classList.add("on");
+      }, 6000);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () { initTheme(); initCounter(); initForms(); initVerses(); });
 })();

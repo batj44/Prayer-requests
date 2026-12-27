@@ -3,6 +3,7 @@
 {% block main_class %}room{% endblock %}
 {% block window %}{% set lit = true %}{% include "_window.html" %}{% endblock %}
 {% block content %}
+{% from "_verses.html" import verses %}
 <section class="sent">
   <h1>{% if req.category == 'thanks' %}Таны талархлыг хүлээн авлаа{% else %}Таны хүсэлтийг хүлээн авлаа{% endif %}</h1>
   <p class="lead">{% if req.category == 'thanks' %}Пастор талархалтай тань танилцаж, тантай хамт Бурханд талархан залбирна.{% else %}Пастор хүсэлттэй тань танилцаж, таны төлөө залбирна.{% endif %}</p>
@@ -17,14 +18,5 @@
     <a class="btn quiet" href="/requests/new">Шинэ хүсэлт илгээх</a>
   </div>
 </section>
-<blockquote class="verse">
-  {% if req.category == 'thanks' %}
-  <p>Энэ нь ЭЗЭНий бүтээсэн өдөр
-Үүнд хөгжилдөн баярлацгаая.</p>
-  <footer>Дуулал 118:24 <span>АБ2019</span></footer>
-  {% else %}
-  <p>Тэр та нарт санаа тавьдаг учраас бүх зовнилоо Түүнд өг.</p>
-  <footer>1 Петр 5:7 <span>АБ2019</span></footer>
-  {% endif %}
-</blockquote>
+{{ verses('thanks' if req.category == 'thanks' else 'sent') }}
 {% endblock %}

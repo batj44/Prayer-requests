@@ -194,6 +194,11 @@ textarea.input { min-height: 172px; resize: vertical; field-sizing: content; max
 .verse p { font-family: var(--display); font-size: 23px; line-height: 1.38; white-space: pre-line; }
 .verse footer { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
 .verse footer span { margin-left: 8px; }
+/* Ээлжлэх ишлэлүүд: бүгд нэг нүдэнд давхарлаж, өндөр нь хамгийн уртаараа тогтоно — солигдоход хуудас үсрэхгүй */
+.v:not(.on) { display: none; }
+.js .verse { display: grid; }
+.js .v { display: block; grid-area: 1 / 1; min-width: 0; transition: opacity .9s ease, visibility 0s; }
+.js .v:not(.on) { opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; }
 .room .content > .verse:first-child { clear: none; margin-bottom: 36px; }
 .after { margin-top: 52px; padding-top: 30px; border-top: 1px solid var(--line); }
 .after ol { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; }

@@ -4,6 +4,7 @@
 {% block window %}{% include "_window.html" %}{% endblock %}
 {% block flashes %}{% endblock %}
 {% block content %}
+{% from "_verses.html" import verses %}
 {% set form = form|default({}, true) %}
 {% set errors = errors|default({}, true) %}
 <div class="head">
@@ -68,8 +69,5 @@
     <li>Та хүсэлтийнхээ төлөвийг «Миний хүсэлтүүд» хэсгээс харна.</li>
   </ol>
 </div>
-<blockquote class="verse">
-  <p>Юунд ч санаа бүү зов. Харин бүх зүйл дээр залбирал ба гуйлтаараа, талархалтайгаар Бурханд хүсэлтээ мэдүүл.</p>
-  <footer>Филиппой 4:6 <span>АБ2019</span></footer>
-</blockquote>
+{{ verses('ask') }}
 {% endblock %}
