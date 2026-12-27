@@ -60,6 +60,16 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Scrollbar. Стандарт scrollbar-color тавибал Chromium ::-webkit-scrollbar-г үл тоодог тул зөвхөн Firefox-д өгнө */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong) padding-box; border: 3px solid transparent; border-radius: 999px; min-height: 44px; min-width: 44px; }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--accent); }
+textarea::-webkit-scrollbar-track { margin: 8px 0; }
+textarea::-webkit-resizer { background: transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+}
 [hidden] { display: none !important; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 body {
