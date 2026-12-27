@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Миний хүсэлтүүд{% endblock %}
+{% block content %}
+{% set statuses = {'new': 'Илгээсэн', 'praying': 'Залбирч байна', 'answered': 'Хариулагдсан'} %}
+<div class="head">
+  <h1>Миний хүсэлтүүд</h1>
+  {% if requests %}<p>Энэ жагсаалтад зөвхөн таны илгээсэн хүсэлтүүд харагдана.</p>{% endif %}
+</div>
+{% if requests %}
+<ul class="list">
+  {% for req in requests %}
+  <li class="item">
+    <div class="row">
+      <span class="tag {{ req.status }}">{{ statuses.get(req.status, req.status) }}</span>
+      {% if req.confidential %}<span class="tag">Зөвхөн пасторт</span>{% endif %}
+    </div>
+    <h2>{{ req.title }}</h2>
+    <p class="meta"><span>{{ categories.get(req.category, req.category) }}</span><time>{{ req.created_at|dt }}</time></p>
+    <details>
+      <summary>Бичсэнээ харах</summary>
+      <p class="prose">{{ req.body }}</p>
+    </details>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<section class="card empty">
+  <h2>Одоогоор хүсэлт алга</h2>
+  <p>Хуваалцах зүйл байвал хэзээ ч бичээрэй. Том, жижиг гэж ялгалгүй бүгдийг нь хүлээж авна.</p>
+  <a class="btn" href="/requests/new">Хүсэлт бичих</a>
+</section>
+{% endif %}
+{% endblock %}

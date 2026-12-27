@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Тохиргоо{% endblock %}
+{% block content %}
+<div class="head">
+  <h1>Мэдэгдлийн тохиргоо</h1>
+  <p>Шинэ хүсэлт ирэхэд пасторт эдгээр сувгаар мэдэгдэнэ. Суваг ажиллахгүй байсан ч хүсэлтүүд «Ирсэн хүсэлт» хэсэгт хадгалагдана.</p>
+</div>
+{% for key, name, about, env in [
+  ('discord', 'Discord', 'Чуулганы Discord сувагт мэдэгдэл тавина. Нууц хүсэлтийн нэр, гарчиг, агуулга орохгүй.', ['PRAYER_DISCORD_WEBHOOK']),
+  ('email', 'Имэйл (Gmail)', 'Пасторын имэйл рүү хүсэлтийг бүтнээр нь илгээнэ. Нууц хүсэлт ч мөн адил.', ['PRAYER_GMAIL_USER', 'PRAYER_GMAIL_APP_PASSWORD', 'PRAYER_PASTOR_EMAILS']),
+] %}
+<section class="card">
+  <div class="channel">
+    <h2>{{ name }}</h2>
+    <span class="tag{{ ' answered' if channels[key] else ' praying' }}">{{ 'Тохируулсан' if channels[key] else 'Тохируулаагүй' }}</span>
+    <p>{{ about }}</p>
+    {% if channels[key] %}
+    <form method="post" action="/settings/test">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="channel" value="{{ key }}">
+      <button class="btn quiet" type="submit" data-busy="Илгээж байна…">Туршилтын мэдэгдэл илгээх</button>
+    </form>
+    {% else %}
+    <p>Серверийн .env файлд {% for item in env %}<code>{{ item }}</code>{{ ', ' if not loop.last else '' }}{% endfor %} утгыг оруулаад аппыг дахин асаана уу.</p>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

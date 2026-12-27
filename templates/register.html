@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Бүртгүүлэх{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+{% set form = form|default({}, true) %}
+{% set errors = errors|default({}, true) %}
+<form class="card" method="post" action="/register" data-check novalidate>
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <h1>Бүртгүүлэх</h1>
+  <p class="lead">Нэг удаа бүртгүүлээд, дараа нь хүссэн үедээ хүсэлтээ илгээнэ.</p>
+  {% for key, message in errors.items() if key not in ['name', 'username', 'contact', 'password', 'password2', 'invite_code'] %}
+  <div class="flash err" role="alert">{{ message }}</div>
+  {% endfor %}
+  <div class="field">
+    <label class="label" for="name">Таны нэр</label>
+    <input class="input" id="name" name="name" type="text" value="{{ form.get('name') or '' }}" aria-describedby="name-help name-err"{% if errors.get('name') %} aria-invalid="true"{% endif %} autocomplete="name" maxlength="60" required data-required="Нэрээ оруулна уу." data-min="2" data-short="Нэр 2-оос доошгүй тэмдэгт байна.">
+    <p class="help" id="name-help">Пастор таныг энэ нэрээр харна.</p>
+    <p class="err-msg" id="name-err"{% if not errors.get('name') %} hidden{% endif %}>{{ errors.get('name', '') }}</p>
+  </div>
+  <div class="field">
+    <label class="label" for="username">Нэвтрэх нэр</label>
+    <input class="input" id="username" name="username" type="text" value="{{ form.get('username') or '' }}" aria-describedby="username-help username-err"{% if errors.get('username') %} aria-invalid="true"{% endif %} autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required data-required="Нэвтрэх нэрээ оруулна уу." data-min="3" data-short="Нэвтрэх нэр 3-аас доошгүй тэмдэгт байна.">
+    <p class="help" id="username-help">Латин жижиг үсэг, тоо болон _ . - тэмдэгт, 3–32 тэмдэгт.</p>
+    <p class="err-msg" id="username-err"{% if not errors.get('username') %} hidden{% endif %}>{{ errors.get('username', '') }}</p>
+  </div>
+  <div class="field">
+    <label class="label" for="contact">Утас эсвэл имэйл <span class="opt-note">(заавал биш)</span></label>
+    <input class="input" id="contact" name="contact" type="text" value="{{ form.get('contact') or '' }}" aria-describedby="contact-help contact-err"{% if errors.get('contact') %} aria-invalid="true"{% endif %} maxlength="120">
+    <p class="help" id="contact-help">Пастор тантай холбогдох хэрэгтэй болбол үүгээр холбогдоно.</p>
+    <p class="err-msg" id="contact-err"{% if not errors.get('contact') %} hidden{% endif %}>{{ errors.get('contact', '') }}</p>
+  </div>
+  <div class="field">
+    <label class="label" for="password">Нууц үг</label>
+    <input class="input" id="password" name="password" type="password" aria-describedby="password-help password-err"{% if errors.get('password') %} aria-invalid="true"{% endif %} autocomplete="new-password" maxlength="200" required data-required="Нууц үгээ оруулна уу." data-min="10" data-short="Нууц үг 10-аас доошгүй тэмдэгт байна.">
+    <p class="help" id="password-help">10-аас доошгүй тэмдэгт.</p>
+    <p class="err-msg" id="password-err"{% if not errors.get('password') %} hidden{% endif %}>{{ errors.get('password', '') }}</p>
+  </div>
+  <div class="field">
+    <label class="label" for="password2">Нууц үгээ давтана уу</label>
+    <input class="input" id="password2" name="password2" type="password" aria-describedby="password2-err"{% if errors.get('password2') %} aria-invalid="true"{% endif %} autocomplete="new-password" maxlength="200" required data-required="Нууц үгээ дахин оруулна уу." data-match="password" data-mismatch="Хоёр нууц үг таарахгүй байна.">
+    <p class="err-msg" id="password2-err"{% if not errors.get('password2') %} hidden{% endif %}>{{ errors.get('password2', '') }}</p>
+  </div>
+  {% if invite_required %}
+  <div class="field">
+    <label class="label" for="invite_code">Урилгын код</label>
+    <input class="input" id="invite_code" name="invite_code" type="text" value="{{ form.get('invite_code') or '' }}" aria-describedby="invite_code-help invite_code-err"{% if errors.get('invite_code') %} aria-invalid="true"{% endif %} autocomplete="off" autocapitalize="none" spellcheck="false" required data-required="Урилгын кодоо оруулна уу.">
+    <p class="help" id="invite_code-help">Кодыг чуулганаасаа авна уу.</p>
+    <p class="err-msg" id="invite_code-err"{% if not errors.get('invite_code') %} hidden{% endif %}>{{ errors.get('invite_code', '') }}</p>
+  </div>
+  {% endif %}
+  <button class="btn wide" type="submit" data-busy="Бүртгэж байна…">Бүртгүүлэх</button>
+  <p class="foot">Бүртгэлтэй юу? <a href="/login">Нэвтрэх</a></p>
+</form>
+{% endblock %}

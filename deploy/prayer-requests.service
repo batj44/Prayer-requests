@@ -1,0 +1,40 @@
+# Суулгах заавар: README.md → «systemd». User ба замыг өөрийн серверт тааруулна.
+[Unit]
+Description=Залбирлын хүсэлт (Амийн Талх)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=zetr0
+Group=zetr0
+WorkingDirectory=/data/projects/prayer-requests
+ExecStart=/data/projects/prayer-requests/serve
+Restart=on-failure
+RestartSec=5
+UMask=0077
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+
+# Зөвхөн data/ хавтсанд бичнэ. PRAYER_DATA_DIR өөрчилбөл энд бас өөрчил.
+ProtectSystem=strict
+ReadWritePaths=/data/projects/prayer-requests/data
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

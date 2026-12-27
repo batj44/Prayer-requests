@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Хүсэлтийг хүлээн авлаа{% endblock %}
+{% block content %}
+<section class="card sent">
+  <div class="sent-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></div>
+  <h1>{% if req.category == 'thanks' %}Талархлаа хуваалцсанд баярлалаа{% else %}Таны хүсэлтийг хүлээн авлаа{% endif %}</h1>
+  <p class="lead">{% if req.category == 'thanks' %}Пастор таны бичсэнийг уншиж, тантай хамт талархан залбирна.{% else %}Сэтгэлээ нээж хуваалцсанд баярлалаа. Та үүнийг ганцаараа үүрэх албагүй. Пастор хүсэлтийг тань уншиж, таны төлөө залбирна.{% endif %}</p>
+  <div class="recap">
+    <strong>{{ req.title }}</strong>
+    <span class="muted small">{{ categories.get(req.category, req.category) }} · <time>{{ req.created_at|dt }}</time></span>
+  </div>
+  {% if req.confidential %}<p class="small muted">Та «Зөвхөн пастор уншина» гэж сонгосон тул нэр, гарчиг, бичсэн зүйл тань Discord‑д гарахгүй.</p>{% endif %}
+  {% if req.want_contact %}<p class="small muted">Пастортой холбогдох хүсэлтэй байгааг тань хамт дамжууллаа.</p>{% endif %}
+  <div class="actions">
+    <a class="btn" href="/requests">Миний хүсэлтүүд</a>
+    <a class="btn quiet" href="/requests/new">Дахин хүсэлт бичих</a>
+  </div>
+</section>
+<blockquote class="verse">
+  {% if req.category == 'thanks' %}
+  <p>Энэ нь ЭЗЭНий бүтээсэн өдөр
+Үүнд хөгжилдөн баярлацгаая.</p>
+  <footer>Дуулал 118:24 <span>АБ2019</span></footer>
+  {% else %}
+  <p>Тэр та нарт санаа тавьдаг учраас бүх зовнилоо Түүнд өг.</p>
+  <footer>1 Петр 5:7 <span>АБ2019</span></footer>
+  {% endif %}
+</blockquote>
+{% endblock %}

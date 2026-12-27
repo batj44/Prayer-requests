@@ -1,0 +1,10 @@
+#!/bin/sh
+# Залбирлын хүсэлтийн сайтыг төслийн .venv-ээр ажиллуулна
+set -eu
+cd -- "$(dirname -- "$(readlink -f -- "$0")")"
+if [ ! -x .venv/bin/python ]; then
+    echo ".venv алга. README.md-ийн «Суулгах» хэсгийг үзнэ үү." >&2
+    exit 1
+fi
+umask 077
+exec .venv/bin/python app.py "$@"

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Нэвтрэх{% endblock %}
+{% block main_class %}auth split{% endblock %}
+{% block flashes %}{% endblock %}
+{% block content %}
+{% set form = form|default({}, true) %}
+{% set errors = errors|default({}, true) %}
+<blockquote class="verse">
+  <p>Зүтгэж туйлдсан, хүнд ачаа үүрсэн бүхий л хүмүүс ээ, Над дээр ир. Би та нарыг амраая.</p>
+  <footer>Матай 11:28 <span>АБ2019</span></footer>
+</blockquote>
+<div>
+{% for category, message in get_flashed_messages(with_categories=True) %}
+<div class="flash {{ 'err' if category == 'err' else 'ok' }}" role="{{ 'alert' if category == 'err' else 'status' }}">{{ message }}</div>
+{% endfor %}
+<form class="card" method="post" action="/login" data-check novalidate>
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <h1>Тавтай морил</h1>
+  <p class="lead">Залбирлын хүсэлтээ илгээхийн тулд нэвтэрнэ үү.</p>
+  {% for key, message in errors.items() if key not in ['username', 'password'] %}
+  <div class="flash err" role="alert">{{ message }}</div>
+  {% endfor %}
+  <div class="field">
+    <label class="label" for="username">Нэвтрэх нэр</label>
+    <input class="input" id="username" name="username" type="text" value="{{ form.get('username') or '' }}" aria-describedby="username-err"{% if errors.get('username') %} aria-invalid="true"{% endif %} autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required data-required="Нэвтрэх нэрээ оруулна уу.">
+    <p class="err-msg" id="username-err"{% if not errors.get('username') %} hidden{% endif %}>{{ errors.get('username', '') }}</p>
+  </div>
+  <div class="field">
+    <label class="label" for="password">Нууц үг</label>
+    <input class="input" id="password" name="password" type="password" aria-describedby="password-err"{% if errors.get('password') %} aria-invalid="true"{% endif %} autocomplete="current-password" maxlength="200" required data-required="Нууц үгээ оруулна уу.">
+    <p class="err-msg" id="password-err"{% if not errors.get('password') %} hidden{% endif %}>{{ errors.get('password', '') }}</p>
+  </div>
+  <button class="btn wide" type="submit" data-busy="Шалгаж байна…">Нэвтрэх</button>
+  <p class="foot">Анх удаа орж байна уу? <a href="/register">Бүртгүүлэх</a></p>
+</form>
+</div>
+{% endblock %}

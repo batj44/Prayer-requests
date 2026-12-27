@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Ирсэн хүсэлт{% endblock %}
+{% block content %}
+{% set statuses = {'new': 'Шинэ', 'praying': 'Залбирч байна', 'answered': 'Хариулагдсан'} %}
+{% set counts = counts|default({}, true) %}
+{% set total = (counts.get('new') or 0) + (counts.get('praying') or 0) + (counts.get('answered') or 0) %}
+<div class="head">
+  <h1>Ирсэн хүсэлт</h1>
+  <p>{% if counts.get('new') %}{{ counts.get('new') }} шинэ хүсэлт таныг хүлээж байна.{% else %}Шинэ хүсэлт алга.{% endif %}</p>
+</div>
+<nav class="tabs" aria-label="Төлвөөр шүүх">
+  <a href="/inbox"{% if not status %} aria-current="page"{% endif %}>Бүгд <b>{{ total }}</b></a>
+  {% for key, name in statuses.items() %}
+  <a href="/inbox?status={{ key }}"{% if status == key %} aria-current="page"{% endif %}>{{ name }} <b>{{ counts.get(key) or 0 }}</b></a>
+  {% endfor %}
+</nav>
+{% if requests %}
+<ul class="list">
+  {% for req in requests %}
+  <li class="item">
+    <div class="row">
+      <span class="tag {{ req.status }}">{{ statuses.get(req.status, req.status) }}</span>
+      {% if req.confidential %}<span class="tag">Нууц</span>{% endif %}
+      {% if req.want_contact %}<span class="tag">Холбогдохыг хүссэн</span>{% endif %}
+    </div>
+    <h2><a href="/inbox/{{ req.id }}">{{ req.title }}</a></h2>
+    <p class="meta"><span>{{ req.user_name }}</span><span>{{ categories.get(req.category, req.category) }}</span><time>{{ req.created_at|dt }}</time></p>
+  </li>
+  {% endfor %}
+</ul>
+{% if pages and pages > 1 %}
+{% set query = '&status=' ~ status if status else '' %}
+<nav class="pager" aria-label="Хуудас">
+  {% if page > 1 %}<a class="btn quiet" rel="prev" href="/inbox?page={{ page - 1 }}{{ query }}">Өмнөх</a>{% else %}<span></span>{% endif %}
+  <span>{{ page }} / {{ pages }}</span>
+  {% if page < pages %}<a class="btn quiet" rel="next" href="/inbox?page={{ page + 1 }}{{ query }}">Дараах</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<section class="card empty">
+  {% if status %}
+  <h2>Энэ төлөвт хүсэлт алга</h2>
+  <p>Бусад хүсэлтийг «Бүгд» хэсгээс харна уу.</p>
+  {% else %}
+  <h2>Одоогоор хүсэлт ирээгүй байна</h2>
+  <p>Гишүүд хүсэлт илгээмэгц энд харагдана.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}
