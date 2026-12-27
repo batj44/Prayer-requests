@@ -25,12 +25,12 @@ _REQUEST_LIMITS = ((5, 600), (30, 86400))          # нэг гишүүн: 5/10 �
 
 ERRORS = {
     400: "Хүсэлт буруу байна.",
-    403: "Энэ хуудсыг үзэх эрхгүй байна.",
-    404: "Хуудас олдсонгүй.",
-    405: "Энэ үйлдэл боломжгүй.",
-    413: "Илгээсэн мэдээлэл хэт том байна.",
-    429: "Хэт олон оролдлого хийлээ. Түр хүлээгээд дахин оролдоно уу.",
-    500: "Алдаа гарлаа. Түр хүлээгээд дахин оролдоно уу.",
+    403: "Танд энэ хуудсанд хандах эрх байхгүй байна.",
+    404: "Таны хайсан хуудас байхгүй эсвэл хаяг өөрчлөгдсөн байна.",
+    405: "Энэ үйлдлийг гүйцэтгэх боломжгүй.",
+    413: "Илгээсэн мэдээллийн хэмжээ зөвшөөрөгдсөн хязгаараас хэтэрсэн байна.",
+    429: "Оролдлогын тоо хязгаараас хэтэрлээ. Түр хүлээгээд дахин оролдоно уу.",
+    500: "Системийн алдаа гарлаа. Түр хүлээгээд дахин оролдоно уу.",
 }
 
 try:
@@ -96,12 +96,12 @@ def create_app(cfg=None, start_worker: bool = True) -> Flask:
     def guard():
         g.user = None
         if not security.host_ok(request.headers.get("Host", ""), hosts):
-            abort(400, "Host толгой зөвшөөрөгдөөгүй.")
+            abort(400, "Энэ хаягаар хандах боломжгүй.")
         if request.endpoint in ("static", "healthz"):
             return
         # Session цэвэрлэхээс ӨМНӨ шалгана: хугацаа дууссан гишүүн алдаа биш, нэвтрэх хуудас харна
         if request.method not in ("GET", "HEAD", "OPTIONS") and not security.csrf_ok(request.form.get("csrf", "")):
-            abort(400, "Хуудасны хугацаа дууссан байна. Буцаж хуудсаа дахин ачаалаад оролдоно уу.")
+            abort(400, "Хуудасны хүчинтэй хугацаа дууссан байна. Хуудсыг дахин ачаалж, үйлдлээ давтана уу.")
         uid = session.get("uid")
         if uid is not None:
             user = db.user_by_id(conn(), uid)
@@ -148,7 +148,7 @@ def create_app(cfg=None, start_worker: bool = True) -> Flask:
         return resp
 
     def too_many(template: str, wait: int, **ctx):
-        flash(f"Хэт олон оролдлого хийлээ. {_wait_text(wait)} дараа дахин оролдоно уу.", "err")
+        flash(f"Оролдлогын тоо хязгаараас хэтэрлээ. {_wait_text(wait)} дараа дахин оролдоно уу.", "err")
         return render_template(template, errors={}, **ctx), 429, {"Retry-After": str(wait)}
 
     # --- template ---
@@ -242,21 +242,21 @@ def create_app(cfg=None, start_worker: bool = True) -> Flask:
 
         errors = {}
         if not 2 <= len(form["name"]) <= 60:
-            errors["name"] = "Нэр 2–60 тэмдэгт байна."
+            errors["name"] = "Нэр 2–60 тэмдэгттэй байна."
         if not _USERNAME.fullmatch(form["username"]):
-            errors["username"] = "Нэвтрэх нэр 3–32 тэмдэгт: латин жижиг үсэг, тоо, _ . - байна."
+            errors["username"] = "Нэвтрэх нэр 3–32 тэмдэгттэй бөгөөд латин жижиг үсэг, тоо болон _ . - тэмдэгтээс бүрдэнэ."
         if len(form["contact"]) > 120:
             errors["contact"] = "Холбоо барих мэдээлэл 120 тэмдэгтээс хэтрэхгүй."
         if not security.PW_MIN <= len(password) <= security.PW_MAX:
-            errors["password"] = f"Нууц үг {security.PW_MIN}–{security.PW_MAX} тэмдэгт байна."
+            errors["password"] = f"Нууц үг {security.PW_MIN}–{security.PW_MAX} тэмдэгттэй байна."
         elif password != request.form.get("password2", ""):
-            errors["password2"] = "Нууц үг таарахгүй байна."
+            errors["password2"] = "Нууц үг хоорондоо таарахгүй байна."
         if not errors:
             try:
                 uid = db.create_user(conn(), form["name"], form["username"], form["contact"],
                                      security.hash_password(password))
             except sqlite3.IntegrityError:
-                errors["username"] = "Энэ нэвтрэх нэр бүртгэлтэй байна."
+                errors["username"] = "Энэ нэвтрэх нэр бүртгэгдсэн байна. Өөр нэр сонгоно уу."
             else:
                 session.pop("next", None)
                 return start_session(uid, db.user_by_id(conn(), uid)["session_ver"])
@@ -281,11 +281,11 @@ def create_app(cfg=None, start_worker: bool = True) -> Flask:
                 "confidential": _checked("confidential"), "want_contact": _checked("want_contact")}
         errors = {}
         if form["category"] not in db.CATEGORIES:
-            errors["category"] = "Ангиллаа сонгоно уу."
+            errors["category"] = "Хүсэлтийн ангиллыг сонгоно уу."
         if not 2 <= len(form["title"]) <= 120:
-            errors["title"] = "Гарчиг 2–120 тэмдэгт байна."
+            errors["title"] = "Гарчиг 2–120 тэмдэгттэй байна."
         if not 5 <= len(form["body"]) <= 4000:
-            errors["body"] = "Хүсэлт 5–4000 тэмдэгт байна."
+            errors["body"] = "Хүсэлтийн агуулга 5–4000 тэмдэгттэй байна."
         if errors:
             return render_template("request_new.html", errors=errors, form=form), 400
         try:
@@ -333,7 +333,7 @@ def create_app(cfg=None, start_worker: bool = True) -> Flask:
             abort(400, "Төлөв буруу байна.")
         if not db.set_status(conn(), rid, status):
             abort(404)
-        flash("Төлөв хадгалагдлаа.", "ok")
+        flash("Хүсэлтийн төлөвийг хадгаллаа.", "ok")
         return redirect(url_for("inbox_detail", rid=rid), 303)
 
     @app.post(f"/inbox/<int(max={MAX_ID}):rid>/resend")
@@ -343,9 +343,9 @@ def create_app(cfg=None, start_worker: bool = True) -> Flask:
             abort(404)
         if db.requeue(conn(), rid):
             notify.wake()
-            flash("Мэдэгдлийг дахин илгээхээр дараалалд орууллаа.", "ok")
+            flash("Мэдэгдлийг дахин илгээхээр бүртгэлээ.", "ok")
         else:
-            flash("Дахин илгээх мэдэгдэл алга.", "err")
+            flash("Дахин илгээх мэдэгдэл байхгүй байна.", "err")
         return redirect(url_for("inbox_detail", rid=rid), 303)
 
     @app.get("/settings")
@@ -361,13 +361,13 @@ def create_app(cfg=None, start_worker: bool = True) -> Flask:
             abort(400, "Суваг буруу байна.")
         wait, _ = limiter.take((f"test:{g.user['id']}", 5, 60))
         if wait:
-            flash(f"Хэт олон туршилт. {_wait_text(wait)} дараа дахин оролдоно уу.", "err")
+            flash(f"Туршилтын тоо хязгаараас хэтэрлээ. {_wait_text(wait)} дараа дахин оролдоно уу.", "err")
         else:
             try:
                 ok, message = notify.send_test(cfg, channel)
             except Exception as e:                   # мессежид нь webhook URL байж болзошгүй: зөвхөн төрлийг логлоно
                 app.logger.error("send_test %s: %s", channel, type(e).__name__)
-                ok, message = False, "Илгээж чадсангүй."
+                ok, message = False, "Мэдэгдлийг илгээж чадсангүй."
             flash(str(message)[:300], "ok" if ok else "err")
         return redirect(url_for("settings"), 303)
 

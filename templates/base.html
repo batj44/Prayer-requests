@@ -7,12 +7,12 @@
 <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400&amp;family=Montserrat:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </head>
 <body>
-<a class="skip" href="#main">Үндсэн хэсэг рүү очих</a>
+<a class="skip" href="#main">Үндсэн агуулга руу шилжих</a>
 <header class="top{% if not current_user %} bare{% endif %}">
   <div class="in">
     <a class="brand" href="/">
@@ -22,15 +22,15 @@
     {% if current_user %}
     <nav class="nav" aria-label="Үндсэн цэс">
       {% if current_user.role == 'pastor' %}
-      <a href="/inbox"{% if request.path.startswith('/inbox') %} aria-current="page"{% endif %}>Ирсэн хүсэлт</a>
+      <a href="/inbox"{% if request.path.startswith('/inbox') %} aria-current="page"{% endif %}>Ирсэн хүсэлтүүд</a>
       <a href="/settings"{% if request.path.startswith('/settings') %} aria-current="page"{% endif %}>Тохиргоо</a>
       {% else %}
-      <a href="/requests/new"{% if request.path == '/requests/new' or (request.path == '/requests' and request.method == 'POST') %} aria-current="page"{% endif %}>Хүсэлт бичих</a>
+      <a href="/requests/new"{% if request.path == '/requests/new' or (request.path == '/requests' and request.method == 'POST') %} aria-current="page"{% endif %}>Хүсэлт илгээх</a>
       <a href="/requests"{% if request.path == '/requests' and request.method == 'GET' %} aria-current="page"{% endif %}>Миний хүсэлтүүд</a>
       {% endif %}
     </nav>
     {% endif %}
-    <button class="icon-btn" id="theme" type="button" aria-label="Загвар солих">
+    <button class="icon-btn" id="theme" type="button" aria-label="Дэлгэцийн горим солих">
       <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
       <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg>
     </button>

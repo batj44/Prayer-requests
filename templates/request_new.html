@@ -1,54 +1,84 @@
 {% extends "base.html" %}
-{% block title %}Хүсэлт бичих{% endblock %}
+{% block title %}Хүсэлт илгээх{% endblock %}
+{% block main_class %}compose{% endblock %}
+{% block flashes %}{% endblock %}
 {% block content %}
 {% set form = form|default({}, true) %}
 {% set errors = errors|default({}, true) %}
-<div class="head">
-  <h1>Таны төлөө залбиръя</h1>
-  <p>Сэтгэлд тань байгаа зүйлийг өөрийн үгээр, чөлөөтэй бичээрэй. Урт, богино нь хамаагүй.</p>
-</div>
+{% set icons = {
+  'health': 'M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.600 12 20 12 20z',
+  'family': 'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-5h4v5',
+  'work': 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
+  'faith': 'M12 3v18M7 8.500h10',
+  'thanks': 'M12 3l2.600 5.600 6.100.700-4.500 4.200 1.200 6L12 16.500l-5.400 3 1.200-6L3.300 9.300l6.100-.700z',
+  'other': 'M6 12h.010M12 12h.010M18 12h.010'
+} %}
+<aside class="intro">
+  <h1>Залбирлын хүсэлт илгээх</h1>
+  <p class="lead">Маягтыг бөглөж, залбирлын хүсэлтээ пасторт илгээнэ үү.</p>
+  <div class="after">
+    <h2>Хүсэлт илгээсний дараа</h2>
+    <ol>
+      <li>Хүсэлт тань пасторт хүргэгдэнэ.</li>
+      <li>Пастор хүсэлттэй тань танилцаж, таны төлөө залбирна.</li>
+      <li>Та хүсэлтийнхээ төлөвийг «Миний хүсэлтүүд» хэсгээс харна.</li>
+    </ol>
+  </div>
+  <blockquote class="verse">
+    <p>Юунд ч санаа бүү зов. Харин бүх зүйл дээр залбирал ба гуйлтаараа, талархалтайгаар Бурханд хүсэлтээ мэдүүл.</p>
+    <footer>Филиппой 4:6 <span>АБ2019</span></footer>
+  </blockquote>
+</aside>
+<div>
+{% for category, message in get_flashed_messages(with_categories=True) %}
+<div class="flash {{ 'err' if category == 'err' else 'ok' }}" role="{{ 'alert' if category == 'err' else 'status' }}">{{ message }}</div>
+{% endfor %}
 <form class="card" method="post" action="/requests" data-check novalidate>
   <input type="hidden" name="csrf" value="{{ csrf_token() }}">
   {% for key, message in errors.items() if key not in ['category', 'title', 'body', 'confidential', 'want_contact'] %}
   <div class="flash err" role="alert">{{ message }}</div>
   {% endfor %}
   <fieldset class="field" aria-describedby="category-err">
-    <legend class="label">Юуны тухай вэ?</legend>
-    <div class="chips">
+    <legend class="label">Хүсэлтийн ангилал</legend>
+    <div class="cats">
       {% for key, name in categories.items() %}
-      <label class="chip"><input type="radio" name="category" value="{{ key }}" required{% if loop.first %} data-required="Ангиллаас нэгийг сонгоно уу."{% endif %}{% if form.get('category') == key %} checked{% endif %}><span>{{ name }}</span></label>
+      <label class="cat"><input type="radio" name="category" value="{{ key }}" required{% if loop.first %} data-required="Хүсэлтийн ангиллыг сонгоно уу."{% endif %}{% if form.get('category') == key %} checked{% endif %}><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ '3' if key == 'other' else '1.7' }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ icons.get(key, icons.other) }}"/></svg>{{ name }}</span></label>
       {% endfor %}
     </div>
     <p class="err-msg" id="category-err"{% if not errors.get('category') %} hidden{% endif %}>{{ errors.get('category', '') }}</p>
   </fieldset>
   <div class="field">
     <label class="label" for="title">Гарчиг</label>
-    <input class="input" id="title" name="title" type="text" value="{{ form.get('title') or '' }}" aria-describedby="title-help title-err"{% if errors.get('title') %} aria-invalid="true"{% endif %} maxlength="120" autocomplete="off" required data-required="Гарчгаа бичнэ үү." data-min="2" data-short="Гарчиг 2-оос доошгүй тэмдэгт байна.">
-    <p class="help" id="title-help">Нэг өгүүлбэрээр товчхон. Жишээ нь: Ээжийн минь мэс засал</p>
+    <input class="input" id="title" name="title" type="text" value="{{ form.get('title') or '' }}" aria-describedby="title-help title-err"{% if errors.get('title') %} aria-invalid="true"{% endif %} maxlength="120" autocomplete="off" required data-required="Хүсэлтийн гарчгийг оруулна уу." data-min="2" data-short="Гарчиг 2-оос доошгүй тэмдэгттэй байна.">
+    <p class="help" id="title-help">Жишээ: Ээжийн мэс заслын төлөө</p>
     <p class="err-msg" id="title-err"{% if not errors.get('title') %} hidden{% endif %}>{{ errors.get('title', '') }}</p>
   </div>
   <div class="field">
-    <label class="label" for="body">Залбирлын хүсэлт</label>
-    <textarea class="input" id="body" name="body" rows="8" maxlength="4000" aria-describedby="body-help body-err"{% if errors.get('body') %} aria-invalid="true"{% endif %} required data-required="Хүсэлтээ бичнэ үү." data-min="5" data-short="Хүсэлт 5-аас доошгүй тэмдэгт байна.">
+    <label class="label" for="body">Хүсэлтийн агуулга</label>
+    <textarea class="input" id="body" name="body" rows="5" maxlength="4000" aria-describedby="body-help body-err"{% if errors.get('body') %} aria-invalid="true"{% endif %} required data-required="Хүсэлтийн агуулгыг оруулна уу." data-min="5" data-short="Хүсэлтийн агуулга 5-аас доошгүй тэмдэгттэй байна.">
 {{ form.get('body') or '' }}</textarea>
     <div class="under">
-      <p class="help" id="body-help">Юу болж байгаа, юуны төлөө залбираасай гэж хүсэж байгаагаа бичээрэй.</p>
+      <p class="help" id="body-help">Нөхцөл байдал болон юуны төлөө залбирахыг хүсэж байгаагаа бичнэ үү.</p>
       <span class="count" data-count-for="body" hidden></span>
     </div>
     <p class="err-msg" id="body-err"{% if not errors.get('body') %} hidden{% endif %}>{{ errors.get('body', '') }}</p>
   </div>
-  <div class="opts">
-    <div class="opt">
-      <input type="checkbox" id="confidential" name="confidential" value="1" aria-describedby="confidential-help"{% if form.get('confidential') %} checked{% endif %}>
-      <label for="confidential">Зөвхөн пастор уншина</label>
-      <p id="confidential-help">Сонговол нэр, гарчиг, бичсэн зүйл тань Discord‑д гарахгүй, тэнд зөвхөн нууц хүсэлт ирснийг мэдэгдэнэ. Пастор имэйлээрээ болон энэ сайтаас уншина. Сонгохгүй бол хүсэлт тань нэртэйгээ чуулганы Discord сувагт очно.</p>
+  <fieldset class="field">
+    <legend class="label">Нэмэлт сонголт</legend>
+    <div class="opts">
+      <div class="opt">
+        <input type="checkbox" id="confidential" name="confidential" value="1" aria-describedby="confidential-help"{% if form.get('confidential') %} checked{% endif %}>
+        <label for="confidential">Нууц хүсэлт</label>
+        <p id="confidential-help">Хүсэлтийг зөвхөн пастор уншина. Сонгоогүй тохиолдолд таны нэр болон хүсэлтийн агуулга чуулганы Discord сувагт очно.</p>
+      </div>
+      <div class="opt">
+        <input type="checkbox" id="want_contact" name="want_contact" value="1" aria-describedby="want_contact-help"{% if form.get('want_contact') %} checked{% endif %}>
+        <label for="want_contact">Пастортой холбогдох хүсэлтэй</label>
+        <p id="want_contact-help">{% if current_user and current_user.contact %}Холбоо барих мэдээлэл: {{ current_user.contact }}{% else %}Таны бүртгэлд холбоо барих мэдээлэл байхгүй байна. Утасны дугаар эсвэл имэйл хаягаа хүсэлтийн агуулгад бичнэ үү.{% endif %}</p>
+      </div>
     </div>
-    <div class="opt">
-      <input type="checkbox" id="want_contact" name="want_contact" value="1" aria-describedby="want_contact-help"{% if form.get('want_contact') %} checked{% endif %}>
-      <label for="want_contact">Пастор надтай холбогдоосой</label>
-      <p id="want_contact-help">{% if current_user and current_user.contact %}Таны бүртгэлд байгаа холбоо барих мэдээлэл: {{ current_user.contact }}{% else %}Таны бүртгэлд утас, имэйл алга байна. Холбогдох дугаараа хүсэлтдээ бичээрэй.{% endif %}</p>
-    </div>
-  </div>
-  <button class="btn wide" type="submit" data-busy="Илгээж байна…">Хүсэлтээ илгээх</button>
+  </fieldset>
+  <button class="btn wide" type="submit" data-busy="Илгээж байна…">Хүсэлт илгээх</button>
 </form>
+</div>
 {% endblock %}

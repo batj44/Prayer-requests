@@ -12,7 +12,7 @@
     var btn = document.getElementById("theme");
     if (!btn) return;
     function label() {
-      btn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Цайвар загварт шилжих" : "Бараан загварт шилжих");
+      btn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Цайвар горимд шилжих" : "Бараан горимд шилжих");
     }
     label();
     btn.addEventListener("click", function () {

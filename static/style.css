@@ -54,7 +54,8 @@
   /* Товчны цагаан бичвэр AA хангахаар бага зэрэг гүн болгосон ижил градиент */
   --grad-btn: linear-gradient(135deg, #3d64e8, #7d48dc 52%, #c93682);
   --r: 14px;
-  --display: "Unbounded", "Inter", "Segoe UI", system-ui, sans-serif;
+  --brand: "Unbounded", "Inter", system-ui, sans-serif;   /* ө, ү үсэггүй: зөвхөн «Амийн Талх» нэрэнд */
+  --display: "Montserrat", "Inter", "Segoe UI", system-ui, sans-serif;
   --body: "Inter", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -74,8 +75,8 @@ body::before {
     radial-gradient(48% 42% at 82% 26%, var(--aur2), transparent 62%),
     radial-gradient(50% 44% at 55% 88%, var(--aur3), transparent 62%);
 }
-h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.3; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(22px, 5.6vw, 32px); font-weight: 300; }
+h1, h2 { font-family: var(--display); font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(23px, 5.6vw, 32px); letter-spacing: -.01em; }
 h2 { font-size: 17px; }
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--accent); text-underline-offset: 3px; }
@@ -93,7 +94,7 @@ svg { flex: none; }
 .top .in { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: inherit; text-decoration: none; min-width: 0; }
 .brand img { width: 47px; height: 33px; object-fit: contain; flex: none; }
-.brand b { font-family: var(--display); font-weight: 400; font-size: 13.5px; line-height: 1.3; display: block; }
+.brand b { font-family: var(--brand); font-weight: 400; font-size: 13.5px; line-height: 1.3; display: block; }
 .brand small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.3; }
 .icon-btn {
   display: none; width: 44px; height: 44px; place-items: center; padding: 0; border-radius: 50%;
@@ -130,26 +131,28 @@ main { width: 100%; max-width: 760px; margin: 0 auto; padding: 28px 16px 56px; f
   display: block; width: 100%; min-height: 48px; padding: 11px 14px; font: inherit; line-height: 1.5; color: var(--ink);
   background: var(--field); border: 1px solid var(--line-strong); border-radius: 12px; transition: border-color .15s, box-shadow .15s;
 }
-textarea.input { min-height: 210px; resize: vertical; field-sizing: content; max-height: 70vh; line-height: 1.65; }
+textarea.input { min-height: 150px; resize: vertical; field-sizing: content; max-height: 70vh; line-height: 1.65; }
 .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
 .input[aria-invalid="true"] { border-color: var(--err); }
 .under { display: flex; justify-content: space-between; gap: 14px; }
 .count { flex: none; margin-top: 7px; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { position: relative; display: block; cursor: pointer; }
-.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.chip span { display: flex; align-items: center; min-height: 44px; padding: 8px 15px; border: 1px solid var(--line-strong); border-radius: 22px; background: var(--field); font-size: 14.5px; font-weight: 500; line-height: 1.3; }
-.chip:hover span { border-color: var(--accent); }
-.chip input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); font-weight: 600; }
-.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cat { position: relative; display: block; cursor: pointer; }
+.cat input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cat span { display: flex; align-items: center; gap: 10px; height: 100%; min-height: 54px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); font-size: 14.5px; font-weight: 500; line-height: 1.3; }
+.cat svg { color: var(--muted); }
+.cat:hover span { border-color: var(--accent); }
+.cat input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.cat input:checked + span svg { color: var(--accent); }
+.cat input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.opts { display: grid; gap: 10px; margin-bottom: 24px; }
-.opt { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
-.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-.opt input { width: 21px; height: 21px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
-.opt label { font-size: 15.5px; font-weight: 600; cursor: pointer; }
-.opt p { grid-column: 2; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.opts { border: 1px solid var(--line); border-radius: 12px; background: var(--field); }
+.opt { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 12px; padding: 14px; }
+.opt + .opt { border-top: 1px solid var(--line); }
+.opt input { width: 19px; height: 19px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.opt label { font-size: 15px; font-weight: 600; cursor: pointer; }
+.opt p { grid-column: 2; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 22px; border: 1px solid transparent; border-radius: 12px;
@@ -165,13 +168,22 @@ textarea.input { min-height: 210px; resize: vertical; field-sizing: content; max
 .btn.quiet[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 .actions { display: flex; flex-direction: column; gap: 10px; }
 
+/* ---- хүсэлт илгээх ---- */
+.intro { margin-bottom: 24px; }
+.intro .lead { margin-top: 10px; color: var(--muted); }
+.intro .after, .intro .verse { display: none; }
+.after h2 { font-family: var(--body); font-size: 14.5px; margin-bottom: 14px; }
+.after ol { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 14px; }
+.after li { counter-increment: step; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.after li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; margin-top: -2px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 13px; font-weight: 600; color: var(--ink); }
+
 /* ---- нэвтрэх, бүртгүүлэх ---- */
-main.auth { max-width: 440px; padding-top: 16px; }
+main.auth { max-width: 440px; padding-top: 28px; }
 .auth .card h1 { font-size: 21px; }
 .auth .card .lead { margin: 6px 0 22px; color: var(--muted); font-size: 15px; }
 .auth .foot { margin-top: 18px; font-size: 15px; color: var(--muted); text-align: center; }
 .verse { margin: 0; }
-.verse p { font-family: var(--display); font-weight: 300; font-size: 17px; line-height: 1.55; white-space: pre-line; text-wrap: pretty; }
+.verse p { font-family: var(--display); font-weight: 500; font-size: 17px; line-height: 1.55; white-space: pre-line; text-wrap: pretty; }
 .verse footer { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
 .verse footer::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--grad); flex: none; }
 .verse footer span { font-weight: 400; color: var(--muted); }
@@ -253,8 +265,14 @@ code { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; font-size:
   .tabs { grid-template-columns: repeat(4, 1fr); }
   .facts { grid-template-columns: 1fr 1fr; }
   .channel form { width: auto; margin: 0; }
+  .cats { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 900px) {
+  main.compose { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: 56px; align-items: start; }
+  .compose .intro { position: sticky; top: 40px; margin: 0; }
+  .compose .intro .after { display: block; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .compose .intro .verse { display: block; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .compose .intro .verse p { font-size: 15.5px; }
   main.auth.split { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-bottom: 100px; }
   .auth.split .verse { margin: 0; }
   .auth.split .verse p { font-size: 27px; line-height: 1.5; }

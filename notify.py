@@ -54,7 +54,7 @@ _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-
 
 TITLE_MAX = 256
 DESCRIPTION_MAX = 4096
-CUT = "…\n(бүтнээр нь сайтаас уншина уу)"
+CUT = "…\n(Бүрэн эхийг сайтаас уншина уу)"
 
 
 class SendError(Exception):
@@ -110,20 +110,20 @@ def webhook_ok(url: str) -> bool:
 
 
 def _discord_payload(cfg, row) -> dict:
-    link = {"name": "Унших", "value": _link(cfg, row)}
+    link = {"name": "Холбоос", "value": _link(cfg, row)}
     if row["confidential"]:
         # Discord-д нэр, гарчиг, агуулга, ангиллын аль нь ч гарахгүй
         embed = {"title": "🔒 Нууц хүсэлт ирлээ", "color": 0x8A7BD8, "fields": [link],
-                 "description": "Дэлгэрэнгүйг зөвхөн сайтад нэвтэрч уншина."}
+                 "description": "Сайтад нэвтэрч танилцана уу."}
     else:
         embed = {
             "title": _discord_escape(_line(row["title"]), TITLE_MAX),
             "description": _discord_escape(_clean(row["body"]), DESCRIPTION_MAX, CUT),
             "color": 0x6FDC9A,
             "fields": [
-                {"name": "Хэнээс", "value": _discord_escape(_line(row["user_name"]), 200) or "—", "inline": True},
+                {"name": "Илгээгч", "value": _discord_escape(_line(row["user_name"]), 200) or "—", "inline": True},
                 {"name": "Ангилал", "value": CATEGORIES.get(row["category"], CATEGORIES["other"]), "inline": True},
-                {"name": "Холбоо барихыг хүссэн", "value": "Тийм" if row["want_contact"] else "Үгүй",
+                {"name": "Холбогдох хүсэлтэй", "value": "Тийм" if row["want_contact"] else "Үгүй",
                  "inline": True},
                 link,
             ],
@@ -184,11 +184,11 @@ def _email_message(cfg, row) -> EmailMessage:
     facts = [
         ("Нэр", _line(row["user_name"])),
         ("Холбоо барих", _line(row["contact"]) or "—"),
-        ("Холбоо барихыг хүссэн", "Тийм" if row["want_contact"] else "Үгүй"),
+        ("Холбогдох хүсэлтэй", "Тийм" if row["want_contact"] else "Үгүй"),
         ("Ангилал", CATEGORIES.get(row["category"], CATEGORIES["other"])),
         ("Огноо", _when(row["created_at"])),
     ]
-    note = "🔒 НУУЦ ХҮСЭЛТ — зөвхөн пасторт. Бусдад бүү дамжуулаарай." if secret else ""
+    note = "🔒 НУУЦ ХҮСЭЛТ. Зөвхөн пасторт зориулав. Бусдад дамжуулахгүй байхыг хүсье." if secret else ""
     # Гарчиг утасны түгжээтэй дэлгэц дээр харагддаг тул нууц хүсэлтийнхийг subject-д тавихгүй
     subject = "🔒 Нууц залбирлын хүсэлт ирлээ" if secret else f"🙏 Залбирлын хүсэлт: {title}"
     text = "\n".join(([note, ""] if note else []) + [title, ""] + [f"{k}: {v}" for k, v in facts]
@@ -251,7 +251,7 @@ def send_test(cfg, channel: str) -> tuple[bool, str]:
     name = "Discord" if channel == "discord" else "Имэйл"
     if not channel_status(cfg)[channel]:
         return False, f"{name} тохируулаагүй эсвэл тохиргоо буруу байна"
-    text = "Туршилтын мэдэгдэл. Залбирлын хүсэлтийн мэдэгдэл энд ирнэ."
+    text = "Туршилтын мэдэгдэл. Залбирлын хүсэлтийн мэдэгдлийг энэ сувгаар хүлээн авна."
     try:
         if channel == "discord":
             note = _send_discord(cfg, {"content": f"✅ {text}"})

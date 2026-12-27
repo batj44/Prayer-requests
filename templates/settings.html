@@ -3,11 +3,11 @@
 {% block content %}
 <div class="head">
   <h1>Мэдэгдлийн тохиргоо</h1>
-  <p>Шинэ хүсэлт ирэхэд пасторт эдгээр сувгаар мэдэгдэнэ. Суваг ажиллахгүй байсан ч хүсэлтүүд «Ирсэн хүсэлт» хэсэгт хадгалагдана.</p>
+  <p>Шинэ хүсэлт ирэхэд дараах сувгаар пасторт мэдэгдэнэ. Мэдэгдэл хүргэгдээгүй ч бүх хүсэлт «Ирсэн хүсэлтүүд» хэсэгт хадгалагдана.</p>
 </div>
 {% for key, name, about, env in [
-  ('discord', 'Discord', 'Чуулганы Discord сувагт мэдэгдэл тавина. Нууц хүсэлтийн нэр, гарчиг, агуулга орохгүй.', ['PRAYER_DISCORD_WEBHOOK']),
-  ('email', 'Имэйл (Gmail)', 'Пасторын имэйл рүү хүсэлтийг бүтнээр нь илгээнэ. Нууц хүсэлт ч мөн адил.', ['PRAYER_GMAIL_USER', 'PRAYER_GMAIL_APP_PASSWORD', 'PRAYER_PASTOR_EMAILS']),
+  ('discord', 'Discord', 'Чуулганы Discord сувагт мэдэгдэл илгээнэ. Нууц хүсэлтийн илгээгчийн нэр болон агуулгыг оруулахгүй.', ['PRAYER_DISCORD_WEBHOOK']),
+  ('email', 'Имэйл (Gmail)', 'Нууц хүсэлтийг оролцуулан хүсэлт бүрийг пасторын имэйл хаягт бүрэн эхээр нь илгээнэ.', ['PRAYER_GMAIL_USER', 'PRAYER_GMAIL_APP_PASSWORD', 'PRAYER_PASTOR_EMAILS']),
 ] %}
 <section class="card">
   <div class="channel">
@@ -21,7 +21,7 @@
       <button class="btn quiet" type="submit" data-busy="Илгээж байна…">Туршилтын мэдэгдэл илгээх</button>
     </form>
     {% else %}
-    <p>Серверийн .env файлд {% for item in env %}<code>{{ item }}</code>{{ ', ' if not loop.last else '' }}{% endfor %} утгыг оруулаад аппыг дахин асаана уу.</p>
+    <p>Серверийн .env файлд {% for item in env %}<code>{{ item }}</code>{{ ', ' if not loop.last else '' }}{% endfor %} утгыг оруулж, системийг дахин ажиллуулна уу.</p>
     {% endif %}
   </div>
 </section>

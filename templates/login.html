@@ -15,8 +15,8 @@
 {% endfor %}
 <form class="card" method="post" action="/login" data-check novalidate>
   <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-  <h1>Тавтай морил</h1>
-  <p class="lead">Залбирлын хүсэлтээ илгээхийн тулд нэвтэрнэ үү.</p>
+  <h1>Нэвтрэх</h1>
+  <p class="lead">Залбирлын хүсэлт илгээхийн тулд бүртгэлээрээ нэвтэрнэ үү.</p>
   {% for key, message in errors.items() if key not in ['username', 'password'] %}
   <div class="flash err" role="alert">{{ message }}</div>
   {% endfor %}
@@ -31,7 +31,7 @@
     <p class="err-msg" id="password-err"{% if not errors.get('password') %} hidden{% endif %}>{{ errors.get('password', '') }}</p>
   </div>
   <button class="btn wide" type="submit" data-busy="Шалгаж байна…">Нэвтрэх</button>
-  <p class="foot">Анх удаа орж байна уу? <a href="/register">Бүртгүүлэх</a></p>
+  <p class="foot">Бүртгэлгүй бол <a href="/register">бүртгүүлнэ үү</a>.</p>
 </form>
 </div>
 {% endblock %}

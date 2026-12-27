@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Ирсэн хүсэлт{% endblock %}
+{% block title %}Ирсэн хүсэлтүүд{% endblock %}
 {% block content %}
 {% set statuses = {'new': 'Шинэ', 'praying': 'Залбирч байна', 'answered': 'Хариулагдсан'} %}
 {% set counts = counts|default({}, true) %}
 {% set total = (counts.get('new') or 0) + (counts.get('praying') or 0) + (counts.get('answered') or 0) %}
 <div class="head">
-  <h1>Ирсэн хүсэлт</h1>
-  <p>{% if counts.get('new') %}{{ counts.get('new') }} шинэ хүсэлт таныг хүлээж байна.{% else %}Шинэ хүсэлт алга.{% endif %}</p>
+  <h1>Ирсэн хүсэлтүүд</h1>
+  <p>{% if counts.get('new') %}{{ counts.get('new') }} шинэ хүсэлт ирсэн байна.{% else %}Шинэ хүсэлт байхгүй байна.{% endif %}</p>
 </div>
 <nav class="tabs" aria-label="Төлвөөр шүүх">
   <a href="/inbox"{% if not status %} aria-current="page"{% endif %}>Бүгд <b>{{ total }}</b></a>
@@ -20,8 +20,8 @@
   <li class="item">
     <div class="row">
       <span class="tag {{ req.status }}">{{ statuses.get(req.status, req.status) }}</span>
-      {% if req.confidential %}<span class="tag">Нууц</span>{% endif %}
-      {% if req.want_contact %}<span class="tag">Холбогдохыг хүссэн</span>{% endif %}
+      {% if req.confidential %}<span class="tag">Нууц хүсэлт</span>{% endif %}
+      {% if req.want_contact %}<span class="tag">Холбогдох хүсэлтэй</span>{% endif %}
     </div>
     <h2><a href="/inbox/{{ req.id }}">{{ req.title }}</a></h2>
     <p class="meta"><span>{{ req.user_name }}</span><span>{{ categories.get(req.category, req.category) }}</span><time>{{ req.created_at|dt }}</time></p>
@@ -39,11 +39,11 @@
 {% else %}
 <section class="card empty">
   {% if status %}
-  <h2>Энэ төлөвт хүсэлт алга</h2>
-  <p>Бусад хүсэлтийг «Бүгд» хэсгээс харна уу.</p>
+  <h2>Энэ төлөвтэй хүсэлт байхгүй байна</h2>
+  <p>Бүх хүсэлтийг «Бүгд» хэсгээс харна уу.</p>
   {% else %}
-  <h2>Одоогоор хүсэлт ирээгүй байна</h2>
-  <p>Гишүүд хүсэлт илгээмэгц энд харагдана.</p>
+  <h2>Хүсэлт ирээгүй байна</h2>
+  <p>Гишүүдийн илгээсэн хүсэлт энд харагдана.</p>
   {% endif %}
 </section>
 {% endif %}

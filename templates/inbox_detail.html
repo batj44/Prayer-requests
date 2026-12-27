@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block title %}{{ req.title }}{% endblock %}
-{% block before %}<a class="back" href="/inbox">← Ирсэн хүсэлт</a>{% endblock %}
+{% block before %}<a class="back" href="/inbox">← Ирсэн хүсэлтүүд</a>{% endblock %}
 {% block content %}
 {% set statuses = {'new': 'Шинэ', 'praying': 'Залбирч байна', 'answered': 'Хариулагдсан'} %}
 {% set channel_names = {'discord': 'Discord', 'email': 'Имэйл'} %}
-{% set states = {'pending': 'Хүлээгдэж байна', 'sent': 'Илгээсэн', 'failed': 'Илгээж чадсангүй', 'skipped': 'Илгээгээгүй'} %}
+{% set states = {'pending': 'Хүлээгдэж байна', 'sent': 'Илгээгдсэн', 'failed': 'Амжилтгүй', 'skipped': 'Илгээгээгүй'} %}
 <article class="card">
-  {% if req.confidential %}<p class="notice">Нууц хүсэлт. Гишүүн үүнийг зөвхөн пастор уншихаар илгээсэн. Нэр, гарчиг, агуулга нь Discord‑д гарахгүй.</p>{% endif %}
+  {% if req.confidential %}<p class="notice">Нууц хүсэлт. Гишүүний нэр болон хүсэлтийн агуулга Discord сувагт очихгүй.</p>{% endif %}
   <div class="head">
     <h1>{{ req.title }}</h1>
     <p class="meta"><span>{{ categories.get(req.category, req.category) }}</span><time>{{ req.created_at|dt }}</time></p>
@@ -14,22 +14,22 @@
   <p class="prose">{{ req.body }}</p>
 </article>
 <section class="card">
-  <h2>Илгээсэн гишүүн</h2>
+  <h2>Илгээгчийн мэдээлэл</h2>
   <dl class="facts">
     <div><dt>Нэр</dt><dd>{{ req.user_name }}</dd></div>
     <div><dt>Холбоо барих</dt><dd>
       {%- set contact = (req.contact or '')|trim -%}
       {%- set digits = contact|replace(' ', '')|replace('-', '') -%}
-      {%- if not contact -%}Мэдээлэл үлдээгээгүй
+      {%- if not contact -%}Мэдээлэл оруулаагүй
       {%- elif digits.lstrip('+').isdigit() -%}<a href="tel:{{ digits }}">{{ contact }}</a>
       {%- elif '@' in contact and ' ' not in contact and '?' not in contact -%}<a href="mailto:{{ contact }}">{{ contact }}</a>
       {%- else -%}{{ contact }}{%- endif -%}
     </dd></div>
-    <div><dt>Пастортой холбогдох</dt><dd>{{ 'Холбогдохыг хүссэн' if req.want_contact else 'Хүсээгүй' }}</dd></div>
+    <div><dt>Пастортой холбогдох хүсэлтэй</dt><dd>{{ 'Тийм' if req.want_contact else 'Үгүй' }}</dd></div>
   </dl>
 </section>
 <section class="card">
-  <h2>Төлөв</h2>
+  <h2>Хүсэлтийн төлөв</h2>
   <form method="post" action="/inbox/{{ req.id }}/status">
     <input type="hidden" name="csrf" value="{{ csrf_token() }}">
     <div class="actions">
@@ -37,11 +37,11 @@
       <button class="btn quiet" type="submit" name="status" value="{{ key }}" aria-pressed="{{ 'true' if req.status == key else 'false' }}">{{ name }}</button>
       {% endfor %}
     </div>
-    <p class="help">Төлөв нь хүсэлт илгээсэн гишүүнд харагдана.</p>
+    <p class="help">Хүсэлтийн төлөв илгээсэн гишүүнд харагдана.</p>
   </form>
 </section>
 <section class="card">
-  <h2>Мэдэгдэл</h2>
+  <h2>Мэдэгдлийн төлөв</h2>
   {% set ns = namespace(retry=false) %}
   {% for row in outbox %}
   {% if row.state in ['failed', 'skipped'] %}{% set ns.retry = true %}{% endif %}
@@ -49,12 +49,12 @@
     <strong>{{ channel_names.get(row.channel, row.channel) }}</strong>
     <span class="tag{{ ' answered' if row.state == 'sent' else ' praying' if row.state == 'failed' else '' }}">{{ states.get(row.state, row.state) }}</span>
     {% if row.state == 'sent' and row.sent_at %}<p><time>{{ row.sent_at|dt }}</time></p>
-    {% elif row.state == 'skipped' %}<p>Энэ суваг тохируулагдаагүй байсан.</p>
+    {% elif row.state == 'skipped' %}<p>Тухайн үед энэ суваг тохируулагдаагүй байсан.</p>
     {% elif row.state == 'pending' and row.attempts %}<p>{{ row.attempts }} удаа оролдсон.{% if row.next_at %} Дараагийн оролдлого: {{ row.next_at|dt }}{% endif %}</p>
     {% elif row.state == 'failed' %}<p>{{ row.attempts }} удаа оролдсон.{% if row.last_error %} Шалтгаан: {{ row.last_error }}{% endif %}</p>{% endif %}
   </div>
   {% else %}
-  <p class="muted">Мэдэгдлийн бүртгэл алга.</p>
+  <p class="muted">Мэдэгдлийн бүртгэл байхгүй байна.</p>
   {% endfor %}
   {% if ns.retry %}
   <form method="post" action="/inbox/{{ req.id }}/resend">
