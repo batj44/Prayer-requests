@@ -15,11 +15,11 @@
 } %}
 <aside class="intro">
   <h1>Залбирлын хүсэлт илгээх</h1>
-  <p class="lead">Формыг бөглөж, залбирлын хүсэлтээ пасторт илгээнэ үү.</p>
+  <p class="lead">Формыг бөглөж, залбирлын хүсэлтээ Пасторт илгээнэ үү.</p>
   <div class="after">
     <h2>Хүсэлт илгээсний дараа</h2>
     <ol>
-      <li>Хүсэлт тань пасторт хүргэгдэнэ.</li>
+      <li>Хүсэлт тань Пасторт хүргэгдэнэ.</li>
       <li>Пастор хүсэлттэй тань танилцаж, таны төлөө залбирна.</li>
       <li>Та хүсэлтийнхээ төлөвийг «Миний хүсэлтүүд» хэсгээс харна.</li>
     </ol>
@@ -50,7 +50,7 @@
   <div class="field">
     <label class="label" for="title">Гарчиг</label>
     <input class="input" id="title" name="title" type="text" value="{{ form.get('title') or '' }}" aria-describedby="title-help title-err"{% if errors.get('title') %} aria-invalid="true"{% endif %} maxlength="120" autocomplete="off" required data-required="Хүсэлтийн гарчгийг оруулна уу." data-min="2" data-short="Гарчиг 2-оос доошгүй тэмдэгттэй байна.">
-    <p class="help" id="title-help">Жишээ: Ээжийн мэс заслын төлөө</p>
+    <p class="help" id="title-help">Жишээ: Ээжийн эрүүл мэндийн төлөө</p>
     <p class="err-msg" id="title-err"{% if not errors.get('title') %} hidden{% endif %}>{{ errors.get('title', '') }}</p>
   </div>
   <div class="field">
@@ -69,7 +69,7 @@
       <div class="opt">
         <input type="checkbox" id="confidential" name="confidential" value="1" aria-describedby="confidential-help"{% if form.get('confidential') %} checked{% endif %}>
         <label for="confidential">Нууц хүсэлт</label>
-        <p id="confidential-help">Хүсэлтийг зөвхөн пастор уншина. Сонгоогүй тохиолдолд таны нэр болон хүсэлтийн агуулга чуулганы Discord сувагт очно.</p>
+        <p id="confidential-help">Хүсэлтийг зөвхөн Пастор уншина. Сонгоогүй тохиолдолд таны нэр болон хүсэлтийн агуулга чуулганы Discord сувагт очно.</p>
       </div>
       <div class="opt">
         <input type="checkbox" id="want_contact" name="want_contact" value="1" aria-describedby="want_contact-help"{% if form.get('want_contact') %} checked{% endif %}>

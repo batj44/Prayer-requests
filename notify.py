@@ -188,7 +188,7 @@ def _email_message(cfg, row) -> EmailMessage:
         ("Ангилал", CATEGORIES.get(row["category"], CATEGORIES["other"])),
         ("Огноо", _when(row["created_at"])),
     ]
-    note = "🔒 НУУЦ ХҮСЭЛТ. Зөвхөн пасторт зориулав. Бусдад дамжуулахгүй байхыг хүсье." if secret else ""
+    note = "🔒 НУУЦ ХҮСЭЛТ. Зөвхөн Пасторт зориулав. Бусдад дамжуулахгүй байхыг хүсье." if secret else ""
     # Гарчиг утасны түгжээтэй дэлгэц дээр харагддаг тул нууц хүсэлтийнхийг subject-д тавихгүй
     subject = "🔒 Нууц залбирлын хүсэлт ирлээ" if secret else f"🙏 Залбирлын хүсэлт: {title}"
     text = "\n".join(([note, ""] if note else []) + [title, ""] + [f"{k}: {v}" for k, v in facts]
