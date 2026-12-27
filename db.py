@@ -61,7 +61,7 @@ CREATE INDEX IF NOT EXISTS outbox_due ON outbox(state, next_at);
 
 
 class TooManyRequests(Exception):
-    """Нэг гишүүн богино хугацаанд хэт олон хүсэлт илгээсэн."""
+    """Нэг итгэгч богино хугацаанд хэт олон хүсэлт илгээсэн."""
 
     def __init__(self, retry_after: int):
         super().__init__("too many requests")

@@ -21,7 +21,7 @@ MAX_ID = 2**63 - 1                       # sqlite INTEGER-ийн дээд хяз
 _USERNAME = re.compile(r"[a-z0-9_.-]{3,32}")
 # Удирдах тэмдэгт ба текстийн чиглэл эргүүлэгч (bidi) — нэр, гарчгийг хуурамчаар харуулахаас сэргийлнэ
 _UNSAFE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]")
-_REQUEST_LIMITS = ((5, 600), (30, 86400))          # нэг гишүүн: 5/10 мин, 30/өдөр
+_REQUEST_LIMITS = ((5, 600), (30, 86400))          # нэг итгэгч: 5/10 мин, 30/өдөр
 
 ERRORS = {
     400: "Хүсэлт буруу байна.",
@@ -99,7 +99,7 @@ def create_app(cfg=None, start_worker: bool = True) -> Flask:
             abort(400, "Энэ хаягаар хандах боломжгүй.")
         if request.endpoint in ("static", "healthz"):
             return
-        # Session цэвэрлэхээс ӨМНӨ шалгана: хугацаа дууссан гишүүн алдаа биш, нэвтрэх хуудас харна
+        # Session цэвэрлэхээс ӨМНӨ шалгана: хугацаа дууссан итгэгч алдаа биш, нэвтрэх хуудас харна
         if request.method not in ("GET", "HEAD", "OPTIONS") and not security.csrf_ok(request.form.get("csrf", "")):
             abort(400, "Хуудасны хүчинтэй хугацаа дууссан байна. Хуудсыг дахин ачаалж, үйлдлээ давтана уу.")
         uid = session.get("uid")
@@ -267,7 +267,7 @@ def create_app(cfg=None, start_worker: bool = True) -> Flask:
         session.clear()
         return redirect(url_for("login"), 303)
 
-    # --- гишүүн ---
+    # --- итгэгч ---
     @app.get("/requests/new")
     @login_required
     def request_new():

@@ -8,7 +8,7 @@
 {% set states = {'pending': 'Хүлээгдэж байна', 'sent': 'Илгээгдсэн', 'failed': 'Амжилтгүй', 'skipped': 'Илгээгээгүй'} %}
 <div class="split">
 <article>
-  {% if req.confidential %}<p class="notice">Нууц хүсэлт. Гишүүний нэр болон хүсэлтийн агуулга Discord сувагт очихгүй.</p>{% endif %}
+  {% if req.confidential %}<p class="notice">Нууц хүсэлт. Итгэгчийн нэр болон хүсэлтийн агуулга Discord сувагт очихгүй.</p>{% endif %}
   <div class="head">
     <h1>{{ req.title }}</h1>
     <p class="meta"><span>{{ categories.get(req.category, req.category) }}</span><time>{{ req.created_at|dt }}</time></p>
@@ -40,7 +40,7 @@
       <button class="btn quiet" type="submit" name="status" value="{{ key }}" aria-pressed="{{ 'true' if req.status == key else 'false' }}">{{ name }}</button>
       {% endfor %}
     </div>
-    <p class="help">Хүсэлтийн төлөв илгээсэн гишүүнд харагдана.</p>
+    <p class="help">Хүсэлтийн төлөв илгээсэн итгэгчид харагдана.</p>
   </form>
 </section>
 <section class="part">
