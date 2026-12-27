@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Хүсэлт илгээх{% endblock %}
-{% block main_class %}room{% endblock %}
+{% block main_class %}room compose{% endblock %}
 {% block window %}{% include "_window.html" %}{% endblock %}
 {% block flashes %}{% endblock %}
 {% block content %}
@@ -61,6 +61,7 @@
   </fieldset>
   <button class="btn wide" type="submit" data-busy="Илгээж байна…">Хүсэлт илгээх</button>
 </form>
+<aside class="path">
 <div class="after">
   <h2>Хүсэлт илгээсний дараа</h2>
   <ol>
@@ -70,4 +71,5 @@
   </ol>
 </div>
 {{ verses('ask') }}
+</aside>
 {% endblock %}

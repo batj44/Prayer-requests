@@ -201,9 +201,13 @@ textarea.input { min-height: 172px; resize: vertical; field-sizing: content; max
 .js .v:not(.on) { opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; }
 .room .content > .verse:first-child { clear: none; margin-bottom: 36px; }
 .after { margin-top: 52px; padding-top: 30px; border-top: 1px solid var(--line); }
-.after ol { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; }
-.after li { counter-increment: step; display: grid; grid-template-columns: 26px minmax(0, 1fr); color: var(--muted); }
-.after li::before { content: counter(step); font-family: var(--display); font-size: 20px; line-height: 1.3; color: var(--ink); }
+.path { clear: both; }
+/* Хүсэлтийн зам: дугаартай зангилаануудыг босоо шугамаар холбоно */
+.after ol { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.after li { counter-increment: step; position: relative; min-height: 36px; padding: 5px 0 28px 54px; color: var(--muted); }
+.after li:last-child { padding-bottom: 0; }
+.after li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--niche); font-family: var(--display); font-size: 19px; line-height: 1; color: var(--ink); }
+.after li:not(:last-child)::after { content: ""; position: absolute; left: 17.5px; top: 36px; bottom: 0; width: 1px; background: var(--line-strong); }
 .after + .verse, .sent + .verse { margin-top: 44px; }
 .sheet h1 { font-size: 28px; }
 .sheet .lead { margin: 8px 0 24px; }
@@ -307,6 +311,18 @@ code { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; font-size:
   .split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 72px; align-items: start; }
   .side .part:first-child { padding-top: 0; border-top: 0; }
   .desk .content { padding-top: 8px; }
+}
+@media (min-width: 1200px) {
+  /* Хүсэлт илгээх хуудас: цонх, форм, баруун талд хүсэлтийн зам */
+  main.compose, body:has(main.compose) .top .in { max-width: 1320px; }
+  main.compose { grid-template-columns: min(20vw, 300px) minmax(0, 1fr); column-gap: 56px; }
+  .compose .window { min-width: 230px; }
+  .compose .content { display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 56px; align-items: start; }
+  .compose .content > * { grid-column: 1; }
+  .compose .content > .path { grid-column: 2; grid-row: 1 / span 20; position: sticky; top: 28px; padding-left: 0; }
+  .path .after { margin-top: 0; padding-top: 14px; border-top: 0; }
+  .path .verse { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .path .verse p { font-size: 22px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   /* Хуудас солигдоход цонх хөдлөхгүй, зөвхөн агуулга аажим солигдоно */
